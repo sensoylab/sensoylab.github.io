@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kader Polat | Akademik Portfolyo</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f8fc;
+            color: #202b40;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #14233d;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header h2 {
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        .hero {
+            padding: 110px 10%;
+            background: #e9eef7;
+        }
+
+        .hero p:first-child {
+            color: #5274a5;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin: 15px 0;
+        }
+
+        .hero h3 {
+            color: #5274a5;
+            font-weight: normal;
+        }
+
+        section {
+            padding: 65px 10%;
+        }
+
+        section h2 {
+            color: #14233d;
+            margin-bottom: 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0000000c;
+        }
+
+        footer {
+            background: #14233d;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media(max-width: 600px) {
+            .hero h1 { font-size: 34px; }
+            nav a { margin-left: 8px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>KADER POLAT</h2>
+    <nav>
+        <a href="#about">Hakkımda</a>
+        <a href="#research">Araştırmalarım</a>
+        <a href="#projects">Projelerim</a>
+        <a href="#contact">İletişim</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <p>PHYSICS | SCIENCE | RESEARCH</p>
+    <h1>Merhaba, ben Kader Polat.</h1>
+    <h3>Fizik Öğrencisi ve Araştırmacı</h3>
+    <p>
+        Bilimin, araştırmanın ve keşfetmenin
+        peşinde akademik bir yolculuk.
+    </p>
+</div>
+
+<section id="about">
+    <h2>Hakkımda</h2>
+    <p>
+        Recep Tayyip Erdoğan Üniversitesi Fizik Bölümü
+        öğrencisiyim. Fizik biliminin farklı alanlarında
+        kendimi geliştirmeye, bilimsel araştırmalara
+        katılmaya ve akademik çalışmalar üretmeye
+        ilgi duyuyorum.
+    </p>
+</section>
+
+<section id="research">
+    <h2>Araştırma Alanlarım</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Katıhal Fiziği</h3>
+            <p>Malzemelerin fiziksel ve elektronik özellikleri.</p>
+        </div>
+        <div class="card">
+            <h3>Hesaplamalı Malzeme Bilimi</h3>
+            <p>Malzemelerin teorik ve hesaplamalı incelenmesi.</p>
+        </div>
+        <div class="card">
+            <h3>Modern Fizik</h3>
+            <p>Atomik ve kuantum sistemlerin incelenmesi.</p>
+        </div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2>Projelerim ve Akademik Çalışmalarım</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>TÜBİTAK 2209-A</h3>
+            <p>Bilimsel araştırma ve proje çalışmaları.</p>
+        </div>
+        <div class="card">
+            <h3>Bilimsel Posterler</h3>
+            <p>Kongre ve akademik etkinliklerdeki çalışmalarım.</p>
+        </div>
+        <div class="card">
+            <h3>Sosyal Sorumluluk</h3>
+            <p>Bilim eğitimi ve toplumsal katkı projeleri.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>İletişim</h2>
+    <p>E-posta: E-posta adresin buraya eklenecek.</p>
+    <p>GitHub: sensoylab</p>
+</section>
+
+<footer>
+    © 2026 Kader Polat | Akademik Portfolyo
+</footer>
+
+</body>
+</html>
