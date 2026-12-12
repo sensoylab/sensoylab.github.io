@@ -26,6 +26,12 @@
             padding: 18px; }
     .card h3 { margin: 0 0 10px; color: #4dd0c7; font-size: 1.4em; font-weight: 700; }
     .card p { margin: 0; font-size: 0.92em; color: #333; line-height: 1.5; }
+    .team-list { list-style: none; padding: 0; margin: 0; }
+    .team-list li { padding: 14px 0; border-bottom: 1px solid #eee; }
+    .team-list li:last-child { border-bottom: none; }
+    .team-list .name { font-size: 1.1em; color: #1b2a3a; font-weight: 700; }
+    .team-list .role { color: #4dd0c7; font-weight: 600; font-size: 0.95em; }
+    .team-list .dept { color: #666; font-size: 0.9em; margin-top: 2px; }
     a { color: #2980b9; }
     footer { text-align: center; color: #777; padding: 26px 20px; font-size: 0.9em; }
   </style>
@@ -65,9 +71,16 @@
 
   <div class="section" id="people">
     <h2>👥 Ekip</h2>
-    <ul>
-      <li><b>Dr. Kader Polat</b> — Laboratuvar Direktörü / Pİ</li>
-      <li>(Yüksek lisans / doktora öğrencilerini buraya ekle)</li>
+    <ul class="team-list">
+      <li>
+        <div class="name">Doç. Dr. Mehmet Gökhan Şensoy</div>
+        <div class="role">Laboratuvar Sorumlusu</div>
+        <div class="dept">Katıhal Fiziği Anabilim Dalı</div>
+      </li>
+      <li>
+        <div class="name">Dr. Kader Polat</div>
+        <div class="role">Laboratuvar Direktörü / Pİ</div>
+      </li>
     </ul>
   </div>
 
