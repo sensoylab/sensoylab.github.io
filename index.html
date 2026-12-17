@@ -6,151 +6,80 @@
   <title>Sensay Lab | Computational Materials Research Group</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f8; color: #222; line-height: 1.6; }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-    
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f8;
+           color: #222; line-height: 1.6; }
+
     /* Header */
-    header { background: #fff; padding: 35px 20px; text-align: center; border-bottom: 3px solid #1b2a3a; }
+    header { background: #fff; padding: 35px 20px; text-align: center;
+             border-bottom: 3px solid #1b2a3a; }
     header img { max-width: 360px; width: 90%; height: auto; display: inline-block; }
-    
-    /* Menü - Sabit (Sticky) */
-    nav { 
-      background: #1b2a3a; 
-      position: sticky; 
-      top: 0; 
-      z-index: 1000;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-    }
-    nav ul { 
-      list-style: none; 
-      display: flex; 
-      justify-content: center; 
-      flex-wrap: wrap;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-    nav li { margin: 0; }
-    nav a { 
-      color: #fff; 
-      text-decoration: none; 
-      padding: 16px 20px;
-      display: block;
-      font-size: 0.95em;
-      font-weight: 500;
-      transition: all 0.3s ease;
-    }
-    nav a:hover { 
-      background: #4dd0c7; 
-      color: #1b2a3a;
-    }
-    
+
+    /* Sticky Menü */
+    nav { background: #1b2a3a; position: sticky; top: 0; z-index: 1000;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    .menu-bar { max-width: 960px; margin: 0 auto; padding: 0 20px;
+                display: flex; align-items: center; }
+
+    /* Menü Ana Başlığı */
+    .menu-btn { color: #fff; font-size: 1.05em; font-weight: 600;
+                padding: 16px 0; cursor: pointer; user-select: none;
+                display: flex; align-items: center; gap: 8px;
+                transition: color 0.3s; }
+    .menu-btn:hover { color: #4dd0c7; }
+    .menu-btn .arrow { transition: transform 0.3s; font-size: 0.8em; }
+    .menu-btn.open .arrow { transform: rotate(180deg); }
+
+    /* Dropdown */
+    .dropdown { position: absolute; top: 100%; left: 20px; background: #1b2a3a;
+                min-width: 240px; border-radius: 0 0 8px 8px; overflow: hidden;
+                box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+                opacity: 0; visibility: hidden; transform: translateY(-10px);
+                transition: all 0.25s ease; }
+    .dropdown.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown a { display: block; color: #fff; text-decoration: none;
+                  padding: 14px 20px; font-size: 0.95em;
+                  border-top: 1px solid #2c3e50; transition: all 0.2s; }
+    .dropdown a:hover { background: #4dd0c7; color: #1b2a3a; padding-left: 26px; }
+
     /* Bölümler */
-    .section { 
-      background: #fff; 
-      padding: 40px 30px; 
-      margin: 30px auto; 
-      max-width: 960px;
-      border-radius: 10px; 
-      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-      scroll-margin-top: 70px; /* Menü yüksekliği kadar boşluk */
-    }
-    .section h2 { 
-      color: #1b2a3a; 
-      border-bottom: 2px solid #eee; 
-      padding-bottom: 12px;
-      margin-bottom: 20px;
-      font-size: 1.8em;
-    }
-    
+    .section { background: #fff; padding: 40px 30px; margin: 30px auto;
+               max-width: 960px; border-radius: 10px;
+               box-shadow: 0 2px 8px rgba(0,0,0,0.07); scroll-margin-top: 80px; }
+    .section h2 { color: #1b2a3a; border-bottom: 2px solid #eee;
+                  padding-bottom: 12px; margin-bottom: 20px; font-size: 1.8em; }
+
     /* Grid ve Kartlar */
-    .grid { 
-      display: grid; 
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px; 
-      margin-top: 20px;
-    }
-    .card { 
-      background: #f8fafc; 
-      border: 1px solid #e6e9ee; 
-      border-radius: 8px;
-      padding: 20px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-    .card h3 { 
-      margin: 0 0 10px; 
-      color: #4dd0c7; 
-      font-size: 1.6em; 
-      font-weight: 700; 
-    }
-    .card p { 
-      margin: 0; 
-      font-size: 0.95em; 
-      color: #333; 
-      line-height: 1.5; 
-    }
-    
-    /* Ekip Listesi */
-    .team-list { list-style: none; padding: 0; margin: 0; }
-    .team-list li { 
-      padding: 18px 0; 
-      border-bottom: 1px solid #eee; 
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px; margin-top: 20px; }
+    .card { background: #f8fafc; border: 1px solid #e6e9ee; border-radius: 8px;
+            padding: 20px; transition: transform 0.2s, box-shadow 0.2s; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .card h3 { margin: 0 0 10px; color: #4dd0c7; font-size: 1.6em; font-weight: 700; }
+    .card p { margin: 0; font-size: 0.95em; color: #333; line-height: 1.5; }
+
+    /* Ekip */
+    .team-list { list-style: none; }
+    .team-list li { padding: 18px 0; border-bottom: 1px solid #eee; }
     .team-list li:last-child { border-bottom: none; }
-    .team-list .name { 
-      font-size: 1.2em; 
-      color: #1b2a3a; 
-      font-weight: 700; 
-      margin-bottom: 4px;
-    }
-    .team-list .role { 
-      color: #4dd0c7; 
-      font-weight: 600; 
-      font-size: 1em;
-      margin-bottom: 4px;
-    }
-    .team-list .dept { 
-      color: #666; 
-      font-size: 0.95em; 
-    }
-    
+    .team-list .name { font-size: 1.2em; color: #1b2a3a; font-weight: 700; margin-bottom: 4px; }
+    .team-list .role { color: #4dd0c7; font-weight: 600; margin-bottom: 4px; }
+    .team-list .dept { color: #666; font-size: 0.95em; }
+
     /* İletişim */
-    .contact-item { 
-      margin: 15px 0; 
-      font-size: 1.05em; 
-    }
-    .contact-item strong { 
-      color: #1b2a3a; 
-      display: inline-block;
-      min-width: 80px;
-    }
-    .contact-item .address { 
-      color: #444; 
-      line-height: 1.6;
-      margin-top: 5px;
-    }
+    .contact-item { margin: 15px 0; font-size: 1.05em; }
+    .contact-item strong { color: #1b2a3a; display: inline-block; min-width: 80px; }
+    .contact-item .address { color: #444; line-height: 1.6; margin-top: 5px; }
     a { color: #2980b9; text-decoration: none; }
     a:hover { text-decoration: underline; }
-    
+
     /* Footer */
-    footer { 
-      text-align: center; 
-      color: #777; 
-      padding: 30px 20px; 
-      font-size: 0.9em;
-      background: #fff;
-      margin-top: 40px;
-    }
-    
-    /* Mobil Uyumluluk */
+    footer { text-align: center; color: #777; padding: 30px 20px; font-size: 0.9em;
+             background: #fff; margin-top: 40px; }
+
     @media (max-width: 768px) {
-      nav ul { flex-direction: column; }
-      nav a { padding: 12px 20px; border-bottom: 1px solid #2c3e50; }
       .section { padding: 25px 20px; margin: 20px 10px; }
       .grid { grid-template-columns: 1fr; }
+      .dropdown { left: 0; right: 0; min-width: auto; border-radius: 0; }
     }
   </style>
 </head>
@@ -160,53 +89,40 @@
     <img src="WhatsApp Image 2026-12-12 at 18.16.48.jpeg" alt="Sensay Lab Logo">
   </header>
 
-  <!-- Menü -->
+  <!-- MENÜ: Tüm bölümler "Menü" başlığı altında -->
   <nav>
-    <ul>
-      <li><a href="#about">🧪 Hakkımızda</a></li>
-      <li><a href="#research">🔬 Research Areas</a></li>
-      <li><a href="#people">👥 Ekip</a></li>
-      <li><a href="#publications">📄 Yayınlar</a></li>
-      <li><a href="#contact">📬 İletişim</a></li>
-    </ul>
+    <div class="menu-bar">
+      <div class="menu-btn" id="menuBtn">
+        ☰ Menü <span class="arrow">▼</span>
+      </div>
+      <div class="dropdown" id="dropdown">
+        <a href="#about">🧪 Hakkımızda</a>
+        <a href="#research">🔬 Research Areas</a>
+        <a href="#people">👥 Ekip</a>
+        <a href="#publications">📄 Yayınlar</a>
+        <a href="#contact">📬 İletişim</a>
+      </div>
+    </div>
   </nav>
 
   <!-- Hakkımızda -->
   <div class="section" id="about">
     <h2>🧪 Hakkımızda</h2>
     <p>Hesaplamalı Malzeme Araştırma Laboratuvarı, malzemelerin yapısal, elektronik, mekanik, titreşimsel ve optik özelliklerinin teorik ve hesaplamalı yöntemlerle incelenmesini amaçlayan bilimsel bir araştırma ortamıdır.</p>
-    <p style="margin-top: 15px;">Laboratuvar bünyesinde yürütülen çalışmalar kapsamında yoğunluk fonksiyonel teorisi (DFT), atomistik modelleme ve bilgisayar destekli simülasyon yöntemlerinden yararlanılarak malzemelerin fiziksel özelliklerinin anlaşılması ve yeni nesil fonksiyonel malzemelerin araştırılması hedeflenmektedir.</p>
+    <p style="margin-top:15px;">Laboratuvar bünyesinde yürütülen çalışmalar kapsamında yoğunluk fonksiyonel teorisi (DFT), atomistik modelleme ve bilgisayar destekli simülasyon yöntemlerinden yararlanılarak malzemelerin fiziksel özelliklerinin anlaşılması ve yeni nesil fonksiyonel malzemelerin araştırılması hedeflenmektedir.</p>
   </div>
 
   <!-- Research Areas -->
   <div class="section" id="research">
     <h2>🔬 Research Areas</h2>
-    <p style="color:#555; margin-bottom:20px; font-size: 1.05em;">Hesaplamalı Malzeme Araştırma Laboratuvarı</p>
+    <p style="color:#555; margin-bottom:20px; font-size:1.05em;">Hesaplamalı Malzeme Araştırma Laboratuvarı</p>
     <div class="grid">
-      <div class="card">
-        <h3>01</h3>
-        <p><b>Computational Materials Science</b><br>Hesaplamalı yöntemlerle malzeme tasarımı ve modelleme</p>
-      </div>
-      <div class="card">
-        <h3>02</h3>
-        <p><b>Density Functional Theory (DFT)</b><br>Birinci-principles elektronik yapı hesaplamaları</p>
-      </div>
-      <div class="card">
-        <h3>03</h3>
-        <p><b>Electronic Band Structure and DOS</b><br>Elektronik bant yapısı ve yoğunluk analizi</p>
-      </div>
-      <div class="card">
-        <h3>04</h3>
-        <p><b>Crystal Structure and Structural Properties</b><br>Kristal yapı ve yapısal özelliklerin incelenmesi</p>
-      </div>
-      <div class="card">
-        <h3>05</h3>
-        <p><b>Phonon and Vibrational Properties</b><br>Fonon dispersiyonu ve titreşimsel analiz</p>
-      </div>
-      <div class="card">
-        <h3>06</h3>
-        <p><b>Mechanical Properties and Elastic Constants</b><br>Mekanik özellikler ve elastik sabitlerin hesaplanması</p>
-      </div>
+      <div class="card"><h3>01</h3><p><b>Computational Materials Science</b><br>Hesaplamalı yöntemlerle malzeme tasarımı ve modelleme</p></div>
+      <div class="card"><h3>02</h3><p><b>Density Functional Theory (DFT)</b><br>Birinci-principles elektronik yapı hesaplamaları</p></div>
+      <div class="card"><h3>03</h3><p><b>Electronic Band Structure and DOS</b><br>Elektronik bant yapısı ve yoğunluk analizi</p></div>
+      <div class="card"><h3>04</h3><p><b>Crystal Structure and Structural Properties</b><br>Kristal yapı ve yapısal özelliklerin incelenmesi</p></div>
+      <div class="card"><h3>05</h3><p><b>Phonon and Vibrational Properties</b><br>Fonon dispersiyonu ve titreşimsel analiz</p></div>
+      <div class="card"><h3>06</h3><p><b>Mechanical Properties and Elastic Constants</b><br>Mekanik özellikler ve elastik sabitlerin hesaplanması</p></div>
     </div>
   </div>
 
@@ -241,6 +157,26 @@
   </div>
 
   <footer>© 2026 Sensay Lab &bull; GitHub Pages ile yayında</footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const dropdown = document.getElementById('dropdown');
+    menuBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      dropdown.classList.toggle('show');
+      menuBtn.classList.toggle('open');
+    });
+    document.querySelectorAll('.dropdown a').forEach(link => {
+      link.addEventListener('click', () => {
+        dropdown.classList.remove('show');
+        menuBtn.classList.remove('open');
+      });
+    });
+    document.addEventListener('click', () => {
+      dropdown.classList.remove('show');
+      menuBtn.classList.remove('open');
+    });
+  </script>
 
 </body>
 </html>
