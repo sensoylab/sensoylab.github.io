@@ -12,38 +12,54 @@ body {
 
 .site-header {
     background-color: #ffffff;
-    padding: 40px 20px;
-    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    border-bottom: 3px solid #16242f;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-.logo-box img {
-    height: 280px;
+.logo-box {
+    display: flex;
+    align-items: center;
+}
+
+.header-logo {
+    height: 70px;
     width: auto;
+    transition: transform 0.3s ease;
 }
 
-.site-nav {
-    background-color: #16242f;
+.header-logo:hover {
+    transform: scale(1.05);
 }
 
 .site-nav ul {
     list-style: none;
     display: flex;
-    justify-content: center;
+    gap: 8px;
     flex-wrap: wrap;
+    justify-content: flex-end;
 }
 
 .site-nav ul li a {
     display: block;
-    padding: 16px 22px;
-    color: #ffffff;
+    padding: 10px 16px;
+    color: #16242f;
     text-decoration: none;
     font-weight: 600;
-    font-size: 16px;
-    transition: background-color 0.3s ease;
+    font-size: 15px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .site-nav ul li a:hover {
-    background-color: #1a3a5c;
+    background-color: #16242f;
+    color: #ffffff;
 }
 
 .site-main {
@@ -78,8 +94,19 @@ body {
     color: #444;
 }
 
-@media (max-width: 768px) {
-    .logo-box img { height: 200px; }
-    .site-nav ul { flex-direction: column; align-items: center; }
-    .card { padding: 25px 20px; }
+@media (max-width: 900px) {
+    .site-header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px 20px;
+    }
+    .site-nav ul {
+        justify-content: center;
+    }
+    .header-logo {
+        height: 55px;
+    }
+    .card {
+        padding: 25px 20px;
+    }
 }
