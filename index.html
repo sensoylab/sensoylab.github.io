@@ -1,251 +1,40 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sensay Lab | Computational Materials Research Group</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f8;
-           color: #222; line-height: 1.6; }
-
-    /* Header */
-    header { background: #fff; padding: 35px 20px; text-align: center;
-             border-bottom: 3px solid #1b2a3a; }
-    header img { max-width: 360px; width: 90%; height: auto; display: inline-block; }
-
-    /* Sticky Menü */
-    nav { background: #1b2a3a; position: sticky; top: 0; z-index: 1000;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
-    .menu-bar { max-width: 960px; margin: 0 auto; padding: 0 20px;
-                display: flex; align-items: center; }
-
-    /* Menü Ana Başlığı */
-    .menu-btn { color: #fff; font-size: 1.05em; font-weight: 600;
-                padding: 16px 0; cursor: pointer; user-select: none;
-                display: flex; align-items: center; gap: 8px;
-                transition: color 0.3s; }
-    .menu-btn:hover { color: #4dd0c7; }
-    .menu-btn .arrow { transition: transform 0.3s; font-size: 0.8em; }
-    .menu-btn.open .arrow { transform: rotate(180deg); }
-
-    /* Dropdown */
-    .dropdown { position: absolute; top: 100%; left: 20px; background: #1b2a3a;
-                min-width: 240px; border-radius: 0 0 8px 8px; overflow: hidden;
-                box-shadow: 0 6px 16px rgba(0,0,0,0.25);
-                opacity: 0; visibility: hidden; transform: translateY(-10px);
-                transition: all 0.25s ease; }
-    .dropdown.show { opacity: 1; visibility: visible; transform: translateY(0); }
-    .dropdown a { display: block; color: #fff; text-decoration: none;
-                  padding: 14px 20px; font-size: 0.95em;
-                  border-top: 1px solid #2c3e50; transition: all 0.2s; }
-    .dropdown a:hover { background: #4dd0c7; color: #1b2a3a; padding-left: 26px; }
-    .dropdown a.active { background: #4dd0c7; color: #1b2a3a; font-weight: 600; }
-
-    /* Bölümler */
-    .section { background: #fff; padding: 40px 30px; margin: 30px auto;
-               max-width: 960px; border-radius: 10px;
-               box-shadow: 0 2px 8px rgba(0,0,0,0.07); scroll-margin-top: 80px;
-               transition: box-shadow 0.3s, transform 0.3s; }
-    .section.highlight { 
-      box-shadow: 0 0 0 3px #4dd0c7, 0 4px 16px rgba(77,208,199,0.3);
-      transform: scale(1.01);
-    }
-    .section h2 { color: #1b2a3a; border-bottom: 2px solid #eee;
-                  padding-bottom: 12px; margin-bottom: 20px; font-size: 1.8em; }
-
-    /* Grid ve Kartlar */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px; margin-top: 20px; }
-    .card { background: #f8fafc; border: 1px solid #e6e9ee; border-radius: 8px;
-            padding: 20px; transition: transform 0.2s, box-shadow 0.2s; }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-    .card h3 { margin: 0 0 10px; color: #4dd0c7; font-size: 1.6em; font-weight: 700; }
-    .card p { margin: 0; font-size: 0.95em; color: #333; line-height: 1.5; }
-
-    /* Ekip */
-    .team-list { list-style: none; }
-    .team-list li { padding: 18px 0; border-bottom: 1px solid #eee; }
-    .team-list li:last-child { border-bottom: none; }
-    .team-list .name { font-size: 1.2em; color: #1b2a3a; font-weight: 700; margin-bottom: 4px; }
-    .team-list .role { color: #4dd0c7; font-weight: 600; margin-bottom: 4px; }
-    .team-list .dept { color: #666; font-size: 0.95em; }
-
-    /* İletişim */
-    .contact-item { margin: 15px 0; font-size: 1.05em; }
-    .contact-item strong { color: #1b2a3a; display: inline-block; min-width: 80px; }
-    .contact-item .address { color: #444; line-height: 1.6; margin-top: 5px; }
-    a { color: #2980b9; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* Footer */
-    footer { text-align: center; color: #777; padding: 30px 20px; font-size: 0.9em;
-             background: #fff; margin-top: 40px; }
-
-    /* Yukarı Çık Butonu */
-    .back-to-top { position: fixed; bottom: 30px; right: 30px; background: #4dd0c7;
-                   color: #1b2a3a; border: none; border-radius: 50%; width: 50px; height: 50px;
-                   font-size: 1.5em; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-                   opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 999; }
-    .back-to-top.show { opacity: 1; visibility: visible; }
-    .back-to-top:hover { background: #1b2a3a; color: #4dd0c7; transform: translateY(-4px); }
-
-    @media (max-width: 768px) {
-      .section { padding: 25px 20px; margin: 20px 10px; }
-      .grid { grid-template-columns: 1fr; }
-      .dropdown { left: 0; right: 0; min-width: auto; border-radius: 0; }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensoy Lab | Computational Materials Research Group</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header id="top">
-    <img src="WhatsApp Image 2026-12-12 at 18.16.48.jpeg" alt="Sensay Lab Logo">
-  </header>
+    <!-- Header: Logo sol, Menü sağ -->
+    <header class="top-header">
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="logo.png" alt="Sensoy Lab Logo" class="header-logo">
+            </a>
+        </div>
+        <nav class="top-nav">
+            <ul>
+                <li><a href="#hakkimizda">🧪 Hakkımızda</a></li>
+                <li><a href="#research">🔬 Research Areas</a></li>
+                <li><a href="#ekip">👥 Ekip</a></li>
+                <li><a href="#yayinlar">📄 Yayınlar</a></li>
+                <li><a href="#iletisim">📬 İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
 
-  <!-- MENÜ -->
-  <nav>
-    <div class="menu-bar">
-      <div class="menu-btn" id="menuBtn">
-        ☰ Menü <span class="arrow">▼</span>
-      </div>
-      <div class="dropdown" id="dropdown">
-        <a href="#top" data-section="top">🏠 Anasayfa</a>
-        <a href="#about" data-section="about">🧪 Hakkımızda</a>
-        <a href="#research" data-section="research">🔬 Research Areas</a>
-        <a href="#people" data-section="people">👥 Ekip</a>
-        <a href="#publications" data-section="publications">📄 Yayınlar</a>
-        <a href="#contact" data-section="contact">📬 İletişim</a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Hakkımızda -->
-  <div class="section" id="about">
-    <h2>🧪 Hakkımızda</h2>
-    <p>Hesaplamalı Malzeme Araştırma Laboratuvarı, malzemelerin yapısal, elektronik, mekanik, titreşimsel ve optik özelliklerinin teorik ve hesaplamalı yöntemlerle incelenmesini amaçlayan bilimsel bir araştırma ortamıdır.</p>
-    <p style="margin-top:15px;">Laboratuvar bünyesinde yürütülen çalışmalar kapsamında yoğunluk fonksiyonel teorisi (DFT), atomistik modelleme ve bilgisayar destekli simülasyon yöntemlerinden yararlanılarak malzemelerin fiziksel özelliklerinin anlaşılması ve yeni nesil fonksiyonel malzemelerin araştırılması hedeflenmektedir.</p>
-  </div>
-
-  <!-- Research Areas -->
-  <div class="section" id="research">
-    <h2>🔬 Research Areas</h2>
-    <p style="color:#555; margin-bottom:20px; font-size:1.05em;">Hesaplamalı Malzeme Araştırma Laboratuvarı</p>
-    <div class="grid">
-      <div class="card"><h3>01</h3><p><b>Computational Materials Science</b><br>Hesaplamalı yöntemlerle malzeme tasarımı ve modelleme</p></div>
-      <div class="card"><h3>02</h3><p><b>Density Functional Theory (DFT)</b><br>Birinci-principles elektronik yapı hesaplamaları</p></div>
-      <div class="card"><h3>03</h3><p><b>Electronic Band Structure and DOS</b><br>Elektronik bant yapısı ve yoğunluk analizi</p></div>
-      <div class="card"><h3>04</h3><p><b>Crystal Structure and Structural Properties</b><br>Kristal yapı ve yapısal özelliklerin incelenmesi</p></div>
-      <div class="card"><h3>05</h3><p><b>Phonon and Vibrational Properties</b><br>Fonon dispersiyonu ve titreşimsel analiz</p></div>
-      <div class="card"><h3>06</h3><p><b>Mechanical Properties and Elastic Constants</b><br>Mekanik özellikler ve elastik sabitlerin hesaplanması</p></div>
-    </div>
-  </div>
-
-  <!-- Ekip -->
-  <div class="section" id="people">
-    <h2>👥 Ekip</h2>
-    <ul class="team-list">
-      <li>
-        <div class="name">Doç. Dr. Mehmet Gökhan Şensoy</div>
-        <div class="role">Laboratuvar Sorumlusu</div>
-        <div class="dept">Katıhal Fiziği Anabilim Dalı</div>
-      </li>
-    </ul>
-  </div>
-
-  <!-- Yayınlar -->
-  <div class="section" id="publications">
-    <h2>📄 Yayınlar</h2>
-    <p>Yayınlar yakında listelenecek.</p>
-  </div>
-
-  <!-- İletişim -->
-  <div class="section" id="contact">
-    <h2>📬 İletişim</h2>
-    <div class="contact-item">
-      <strong>E-posta:</strong> <a href="mailto:mehmet.sensoy@erdogan.edu.tr">mehmet.sensoy@erdogan.edu.tr</a>
-    </div>
-    <div class="contact-item">
-      <strong>Adres:</strong>
-      <div class="address">Recep Tayyip Erdoğan Üniversitesi<br>Zihni Derin Yerleşkesi - Fener Mahallesi<br>53100 Merkez/RİZE</div>
-    </div>
-  </div>
-
-  <footer>© 2026 Sensay Lab &bull; GitHub Pages ile yayında</footer>
-
-  <!-- Yukarı Çık Butonu -->
-  <button class="back-to-top" id="backToTop" title="Yukarı Çık">↑</button>
-
-  <script>
-    const menuBtn = document.getElementById('menuBtn');
-    const dropdown = document.getElementById('dropdown');
-    const backToTop = document.getElementById('backToTop');
-    const sections = document.querySelectorAll('.section');
-    const menuLinks = document.querySelectorAll('.dropdown a');
-
-    // Menü aç/kapa
-    menuBtn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      dropdown.classList.toggle('show');
-      menuBtn.classList.toggle('open');
-    });
-
-    // Menü linkine tıklayınca
-    menuLinks.forEach(link => {
-      link.addEventListener('click', function(e) {
-        e.preventDefault();
-        const targetId = this.getAttribute('href').substring(1);
-        const target = document.getElementById(targetId);
-        
-        // Dropdown'ı kapat
-        dropdown.classList.remove('show');
-        menuBtn.classList.remove('open');
-        
-        // Tüm highlight'ları kaldır
-        sections.forEach(s => s.classList.remove('highlight'));
-        menuLinks.forEach(l => l.classList.remove('active'));
-        
-        // Tıklanan linki aktif yap
-        this.classList.add('active');
-        
-        // İlgili bölüme kay
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          
-          // Bölümü vurgula
-          setTimeout(() => {
-            target.classList.add('highlight');
-          }, 500);
-          
-          // 2 saniye sonra vurguyu kaldır
-          setTimeout(() => {
-            target.classList.remove('highlight');
-          }, 2500);
-        }
-      });
-    });
-
-    // Dışarı tıklayınca menüyü kapat
-    document.addEventListener('click', () => {
-      dropdown.classList.remove('show');
-      menuBtn.classList.remove('open');
-    });
-
-    // Scroll'da yukarı çık butonunu göster/gizle
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 300) {
-        backToTop.classList.add('show');
-      } else {
-        backToTop.classList.remove('show');
-      }
-    });
-
-    // Yukarı çık butonuna tıklayınca
-    backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  </script>
+    <!-- Ana İçerik -->
+    <main>
+        <section id="hakkimizda" class="content-section">
+            <h2>🧪 Hakkımızda</h2>
+            <hr>
+            <p>Hesaplamalı Malzeme Araştırma Laboratuvarı, malzemelerin yapısal, elektronik, mekanik, titreşimsel ve optik özelliklerinin teorik ve hesaplamalı yöntemlerle incelenmesini amaçlayan bilimsel bir araştırma ortamıdır.</p>
+            <p>Laboratuvar bünyesinde yürütülen çalışmalar kapsamında yoğunluk fonksiyonel teorisi (DFT), atomistik modelleme ve bilgisayar...</p>
+        </section>
+    </main>
 
 </body>
 </html>
