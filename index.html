@@ -1,124 +1,52 @@
-/* Genel Sıfırlama */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensoy Lab | Computational Materials Research Group</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f5f7fa;
-    color: #333;
-}
+    <div class="top-banner">
+        <div class="banner-left">
+            <img src="logo.png" alt="Sensoy Lab Logo" class="banner-logo">
+        </div>
+        <div class="banner-right">
+            <h1>Computational Materials<br>Research Group</h1>
+        </div>
+    </div>
 
-/* ===== HEADER: Logo sol, Menü sağ ===== */
-.top-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 30px;
-    background-color: #ffffff;
-    border-bottom: 2px solid #1a3a5c;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
+    <nav class="main-nav">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#people">People</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#publications">Publications</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#positions">Open Positions</a></li>
+            <li><a href="#news">Group News</a></li>
+            <li><a href="#links">Links</a></li>
+        </ul>
+    </nav>
 
-/* Logo */
-.logo-container {
-    display: flex;
-    align-items: center;
-}
+    <main class="main-content">
+        <section id="home">
+            <h2 class="welcome-title">Sensoy araştırma grubunun ana sayfasına hoş geldiniz.</h2>
+            <div class="content-grid">
+                <div>
+                    <p>Hesaplamalı Malzeme Araştırma Laboratuvarı; malzemelerin yapısal, elektronik, mekanik, titreşimsel ve optik özelliklerinin teorik ve hesaplamalı yöntemlerle incelenmesini amaçlayan bilimsel bir araştırma ortamıdır.</p>
+                </div>
+                <div>
+                    <p>Laboratuvar bünyesinde yoğunluk fonksiyonel teorisi (DFT), atomistik modelleme ve bilgisayar simülasyonları kullanılmaktadır.</p>
+                </div>
+            </div>
+        </section>
 
-.header-logo {
-    height: 60px;
-    width: auto;
-    transition: transform 0.3s ease;
-}
+        <section id="contact">
+            <h2 class="section-title">İletişim Bilgileri</h2>
+        </section>
+    </main>
 
-.header-logo:hover {
-    transform: scale(1.05);
-}
-
-/* Navigasyon Menüsü */
-.top-nav ul {
-    list-style: none;
-    display: flex;
-    gap: 25px;
-    align-items: center;
-}
-
-.top-nav ul li a {
-    text-decoration: none;
-    color: #1a3a5c;
-    font-weight: 600;
-    font-size: 15px;
-    padding: 8px 14px;
-    border-radius: 6px;
-    transition: all 0.3s ease;
-    white-space: nowrap;
-}
-
-.top-nav ul li a:hover {
-    background-color: #1a3a5c;
-    color: #ffffff;
-}
-
-/* ===== İçerik Bölümü ===== */
-.content-section {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 30px 40px;
-    background-color: #ffffff;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-}
-
-.content-section h2 {
-    color: #1a3a5c;
-    font-size: 28px;
-    margin-bottom: 15px;
-}
-
-.content-section hr {
-    border: none;
-    border-top: 2px solid #e0e0e0;
-    margin-bottom: 20px;
-}
-
-.content-section p {
-    line-height: 1.8;
-    font-size: 16px;
-    margin-bottom: 15px;
-    color: #444;
-}
-
-/* ===== Responsive (Mobil) ===== */
-@media (max-width: 768px) {
-    .top-header {
-        flex-direction: column;
-        padding: 15px 20px;
-        gap: 15px;
-    }
-
-    .header-logo {
-        height: 50px;
-    }
-
-    .top-nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
-    }
-
-    .top-nav ul li a {
-        font-size: 13px;
-        padding: 6px 10px;
-    }
-
-    .content-section {
-        margin: 20px 15px;
-        padding: 20px;
-    }
-}
+</body>
+</html>
