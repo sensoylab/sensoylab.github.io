@@ -1,40 +1,124 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sensoy Lab | Computational Materials Research Group</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+/* Genel Sıfırlama */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    <!-- Header: Logo sol, Menü sağ -->
-    <header class="top-header">
-        <div class="logo-container">
-            <a href="index.html">
-                <img src="logo.png" alt="Sensoy Lab Logo" class="header-logo">
-            </a>
-        </div>
-        <nav class="top-nav">
-            <ul>
-                <li><a href="#hakkimizda">🧪 Hakkımızda</a></li>
-                <li><a href="#research">🔬 Research Areas</a></li>
-                <li><a href="#ekip">👥 Ekip</a></li>
-                <li><a href="#yayinlar">📄 Yayınlar</a></li>
-                <li><a href="#iletisim">📬 İletişim</a></li>
-            </ul>
-        </nav>
-    </header>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+}
 
-    <!-- Ana İçerik -->
-    <main>
-        <section id="hakkimizda" class="content-section">
-            <h2>🧪 Hakkımızda</h2>
-            <hr>
-            <p>Hesaplamalı Malzeme Araştırma Laboratuvarı, malzemelerin yapısal, elektronik, mekanik, titreşimsel ve optik özelliklerinin teorik ve hesaplamalı yöntemlerle incelenmesini amaçlayan bilimsel bir araştırma ortamıdır.</p>
-            <p>Laboratuvar bünyesinde yürütülen çalışmalar kapsamında yoğunluk fonksiyonel teorisi (DFT), atomistik modelleme ve bilgisayar...</p>
-        </section>
-    </main>
+/* ===== HEADER: Logo sol, Menü sağ ===== */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px;
+    background-color: #ffffff;
+    border-bottom: 2px solid #1a3a5c;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
 
-</body>
-</html>
+/* Logo */
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.header-logo {
+    height: 60px;
+    width: auto;
+    transition: transform 0.3s ease;
+}
+
+.header-logo:hover {
+    transform: scale(1.05);
+}
+
+/* Navigasyon Menüsü */
+.top-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.top-nav ul li a {
+    text-decoration: none;
+    color: #1a3a5c;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.top-nav ul li a:hover {
+    background-color: #1a3a5c;
+    color: #ffffff;
+}
+
+/* ===== İçerik Bölümü ===== */
+.content-section {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px 40px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.content-section h2 {
+    color: #1a3a5c;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.content-section hr {
+    border: none;
+    border-top: 2px solid #e0e0e0;
+    margin-bottom: 20px;
+}
+
+.content-section p {
+    line-height: 1.8;
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: #444;
+}
+
+/* ===== Responsive (Mobil) ===== */
+@media (max-width: 768px) {
+    .top-header {
+        flex-direction: column;
+        padding: 15px 20px;
+        gap: 15px;
+    }
+
+    .header-logo {
+        height: 50px;
+    }
+
+    .top-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .top-nav ul li a {
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+
+    .content-section {
+        margin: 20px 15px;
+        padding: 20px;
+    }
+}
