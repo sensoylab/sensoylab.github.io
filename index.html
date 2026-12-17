@@ -6,6 +6,7 @@
   <title>Sensay Lab | Computational Materials Research Group</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f8;
            color: #222; line-height: 1.6; }
 
@@ -40,11 +41,17 @@
                   padding: 14px 20px; font-size: 0.95em;
                   border-top: 1px solid #2c3e50; transition: all 0.2s; }
     .dropdown a:hover { background: #4dd0c7; color: #1b2a3a; padding-left: 26px; }
+    .dropdown a.active { background: #4dd0c7; color: #1b2a3a; font-weight: 600; }
 
     /* Bölümler */
     .section { background: #fff; padding: 40px 30px; margin: 30px auto;
                max-width: 960px; border-radius: 10px;
-               box-shadow: 0 2px 8px rgba(0,0,0,0.07); scroll-margin-top: 80px; }
+               box-shadow: 0 2px 8px rgba(0,0,0,0.07); scroll-margin-top: 80px;
+               transition: box-shadow 0.3s, transform 0.3s; }
+    .section.highlight { 
+      box-shadow: 0 0 0 3px #4dd0c7, 0 4px 16px rgba(77,208,199,0.3);
+      transform: scale(1.01);
+    }
     .section h2 { color: #1b2a3a; border-bottom: 2px solid #eee;
                   padding-bottom: 12px; margin-bottom: 20px; font-size: 1.8em; }
 
@@ -76,6 +83,14 @@
     footer { text-align: center; color: #777; padding: 30px 20px; font-size: 0.9em;
              background: #fff; margin-top: 40px; }
 
+    /* Yukarı Çık Butonu */
+    .back-to-top { position: fixed; bottom: 30px; right: 30px; background: #4dd0c7;
+                   color: #1b2a3a; border: none; border-radius: 50%; width: 50px; height: 50px;
+                   font-size: 1.5em; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                   opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 999; }
+    .back-to-top.show { opacity: 1; visibility: visible; }
+    .back-to-top:hover { background: #1b2a3a; color: #4dd0c7; transform: translateY(-4px); }
+
     @media (max-width: 768px) {
       .section { padding: 25px 20px; margin: 20px 10px; }
       .grid { grid-template-columns: 1fr; }
@@ -85,22 +100,23 @@
 </head>
 <body>
 
-  <header>
+  <header id="top">
     <img src="WhatsApp Image 2026-12-12 at 18.16.48.jpeg" alt="Sensay Lab Logo">
   </header>
 
-  <!-- MENÜ: Tüm bölümler "Menü" başlığı altında -->
+  <!-- MENÜ -->
   <nav>
     <div class="menu-bar">
       <div class="menu-btn" id="menuBtn">
         ☰ Menü <span class="arrow">▼</span>
       </div>
       <div class="dropdown" id="dropdown">
-        <a href="#about">🧪 Hakkımızda</a>
-        <a href="#research">🔬 Research Areas</a>
-        <a href="#people">👥 Ekip</a>
-        <a href="#publications">📄 Yayınlar</a>
-        <a href="#contact">📬 İletişim</a>
+        <a href="#top" data-section="top">🏠 Anasayfa</a>
+        <a href="#about" data-section="about">🧪 Hakkımızda</a>
+        <a href="#research" data-section="research">🔬 Research Areas</a>
+        <a href="#people" data-section="people">👥 Ekip</a>
+        <a href="#publications" data-section="publications">📄 Yayınlar</a>
+        <a href="#contact" data-section="contact">📬 İletişim</a>
       </div>
     </div>
   </nav>
@@ -158,23 +174,76 @@
 
   <footer>© 2026 Sensay Lab &bull; GitHub Pages ile yayında</footer>
 
+  <!-- Yukarı Çık Butonu -->
+  <button class="back-to-top" id="backToTop" title="Yukarı Çık">↑</button>
+
   <script>
     const menuBtn = document.getElementById('menuBtn');
     const dropdown = document.getElementById('dropdown');
+    const backToTop = document.getElementById('backToTop');
+    const sections = document.querySelectorAll('.section');
+    const menuLinks = document.querySelectorAll('.dropdown a');
+
+    // Menü aç/kapa
     menuBtn.addEventListener('click', function(e) {
       e.stopPropagation();
       dropdown.classList.toggle('show');
       menuBtn.classList.toggle('open');
     });
-    document.querySelectorAll('.dropdown a').forEach(link => {
-      link.addEventListener('click', () => {
+
+    // Menü linkine tıklayınca
+    menuLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href').substring(1);
+        const target = document.getElementById(targetId);
+        
+        // Dropdown'ı kapat
         dropdown.classList.remove('show');
         menuBtn.classList.remove('open');
+        
+        // Tüm highlight'ları kaldır
+        sections.forEach(s => s.classList.remove('highlight'));
+        menuLinks.forEach(l => l.classList.remove('active'));
+        
+        // Tıklanan linki aktif yap
+        this.classList.add('active');
+        
+        // İlgili bölüme kay
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          
+          // Bölümü vurgula
+          setTimeout(() => {
+            target.classList.add('highlight');
+          }, 500);
+          
+          // 2 saniye sonra vurguyu kaldır
+          setTimeout(() => {
+            target.classList.remove('highlight');
+          }, 2500);
+        }
       });
     });
+
+    // Dışarı tıklayınca menüyü kapat
     document.addEventListener('click', () => {
       dropdown.classList.remove('show');
       menuBtn.classList.remove('open');
+    });
+
+    // Scroll'da yukarı çık butonunu göster/gizle
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        backToTop.classList.add('show');
+      } else {
+        backToTop.classList.remove('show');
+      }
+    });
+
+    // Yukarı çık butonuna tıklayınca
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   </script>
 
